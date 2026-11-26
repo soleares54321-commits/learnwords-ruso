@@ -274,5 +274,37 @@ $('startBtn').onclick=renderThemes;
 $('reset').onclick=()=>{const b=$('reset');if(b.dataset.s){S={};save();b.textContent='Borrar el progreso';delete b.dataset.s;renderHome()}else{b.dataset.s=1;b.textContent='Pulsa otra vez para borrar todo';setTimeout(()=>{delete b.dataset.s;b.textContent='Borrar el progreso'},3000)}};
 renderHome();
 </script>
+<style>
+#inst{position:absolute;top:12px;left:14px;right:14px;height:56px;font-size:19px;overflow:hidden}
+#inst::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-45%;transform:skewX(-20deg);background:linear-gradient(90deg,#fff0,#fffc,#fff0);animation:blik 3.5s ease-in-out infinite}
+@keyframes blik{0%,65%{left:-45%}95%,100%{left:130%}}
+#how{display:none;position:fixed;inset:0;z-index:40;background:rgba(31,35,40,.55);align-items:flex-end;justify-content:center}
+#how>div{width:min(520px,100%);background:var(--bg);border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.4;text-align:left}
+#how h2{margin:0;text-align:center;font-size:23px}#how ol{margin:0;padding-left:22px}#how li{margin:6px 0}#how small{color:var(--mut)}#how .btn{height:54px;font-size:18px;flex:none}
+</style>
+<div id="how"><div><h2>Añadir el icono</h2><ol id="steps"></ol><small id="hn"></small>
+<button class="btn" id="howDone">Ya está añadido</button><button class="btn white" id="howClose">Cerrar</button></div></div>
+<script>
+// кнопка «значок на экран»: Android ставит сам, iPhone — только подсказка (Apple не даёт ставить кнопкой)
+(()=>{
+const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(app)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+const b=document.createElement('button');b.className='btn gold';b.id='inst';b.textContent='📲 Añadir icono a la pantalla';
+let ask=null,done=false;try{done=!!localStorage.getItem('rwinst')}catch(e){}
+const hide=()=>{b.remove();$('how').style.display='none';try{localStorage.setItem('rwinst','1')}catch(e){}};
+const put=()=>$('home').appendChild(b);
+if((ios||and)&&!done)put();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;put()});
+addEventListener('appinstalled',hide);
+b.onclick=async()=>{
+  if(ask){const e=ask;ask=null;e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')hide();return}
+  $('steps').innerHTML=(ios?['Pulsa <b>Compartir</b> (cuadrado con flecha ↑). Si no lo ves, pulsa primero <b>•••</b>','Elige <b>«Añadir a pantalla de inicio»</b>','Pulsa <b>«Añadir»</b>']:['Pulsa el menú <b>⋮</b> del navegador','Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>','Confirma']).map(t=>'<li>'+t+'</li>').join('');
+  $('hn').textContent='Si no aparece esa opción, abre este enlace en '+(ios?'Safari':'Chrome')+'.';
+  $('how').style.display='flex';
+};
+$('howDone').onclick=hide;$('howClose').onclick=()=>$('how').style.display='none';
+})();
+</script>
 
 </body></html>
