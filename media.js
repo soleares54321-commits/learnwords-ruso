@@ -1,0 +1,1 @@
+const IMGS={},AUD={};THEMES.forEach(t=>t.words.forEach(w=>{IMGS[w.img]="img/"+w.img+".jpg";AUD[w.img]="audio/"+w.img+".mp3"}));
