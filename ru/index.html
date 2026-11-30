@@ -66,6 +66,15 @@ h1 small{display:block;font-size:.5em;color:var(--mut);font-weight:600;margin-to
 #res{margin:auto;text-align:center;gap:12px;display:none;flex-direction:column}#res.on{display:flex}#res h2{font-size:36px;margin:0}#res p{margin:0;color:var(--mut);font-size:19px}#res .btn{height:58px;font-size:20px}
 .tests{display:flex;gap:8px;flex:none}.tests .btn{flex:1;height:54px;font-size:18px}
 .tests .btn.ok{background:var(--ok);border-bottom-color:var(--okE)}
+/* крупнее: счётчик слов внизу, наборы и тесты (Олег 30.11) */
+#cnt{margin:auto 0;color:var(--ink);line-height:1.25;padding:4px 0}#cnt b{display:block;font-size:clamp(28px,8.5vw,36px);font-weight:900}#cnt span{display:block;font-size:clamp(18px,5vw,21px);color:var(--mut);font-weight:600}
+#pic{width:min(100%,calc(100dvh - 370px))}
+h1 small{font-size:clamp(17px,4.8vw,20px)}
+.rw .nm{width:52px;height:52px;font-size:22px}.rw .tx b{font-size:clamp(21px,6vw,25px)}.rw .tx small{font-size:clamp(16px,4.5vw,18px)}.rw .tt{font-size:28px}.chip{font-size:15px;padding:4px 10px}
+#qh{font-size:clamp(19px,5.4vw,23px)}#qq{font-size:clamp(30px,8.5vw,40px);padding:12px 14px}
+#qo{gap:12px}#qo button{font-size:clamp(23px,7vw,30px);min-height:clamp(62px,10.5dvh,84px);padding-left:18px}
+#qp{width:min(70%,calc(100dvh - 540px));min-width:150px}
+#res p{font-size:23px}#res .btn{height:64px;font-size:23px}
 </style>
 
 <div id="home" class="scr on">
@@ -90,11 +99,11 @@ h1 small{display:block;font-size:.5em;color:var(--mut);font-weight:600;margin-to
 
 <div id="card" class="scr">
   <div class="top"><button class="tg" id="cb">‹ Назад</button><button class="tg hm" data-home>🏠 На главную</button><button class="tg" id="ctests">Тесты</button></div>
-  <div id="cnt"></div>
   <div id="pic"><img id="pi" alt=""></div>
   <div id="wd"><b id="w1"></b><span id="w2"></span></div>
   <div class="tgs"><button class="tg on" id="tgTr">Перевод</button><label class="tg" id="badL" hidden style="display:flex;align-items:center;gap:7px"><input type="checkbox" id="bad" style="width:20px;height:20px;accent-color:#e05a5a">Звучит плохо</label></div>
   <div class="row"><button class="btn blue" id="prev">‹</button><button class="btn gold" id="snd">🔊</button><button class="btn" id="next">›</button></div>
+  <div id="cnt"></div>
 </div>
 
 <div id="endp" style="display:none;position:fixed;inset:0;z-index:30;background:rgba(31,35,40,.55);align-items:flex-end;justify-content:center">
@@ -186,7 +195,7 @@ window.addEventListener('resize',fitAll);
 function renderCard(){
   const w=words()[cur.i];$('bad').checked=!!BAD[w.img];
   $('pi').src=img(w.img);$('w1').textContent=w.ru;$('w2').textContent=w.es;$('w2').classList.toggle('hid',!showTr);
-  $('cnt').textContent=TH(cur.t).nr+' · набор '+(cur.p+1)+' · слово '+(cur.i+1)+' из '+PER;
+  $('cnt').innerHTML='<b>Слово '+(cur.i+1)+' из '+PER+'</b><span>'+TH(cur.t).nr+' · набор '+(cur.p+1)+'</span>';
   $('prev').classList.toggle('off',cur.i===0);
   $('next').textContent='›';
   setL(cur.t,cur.p,cur.i);$('ctests').textContent=mask(cur.t,cur.p)===15?'Тесты ✓':'Тесты';
