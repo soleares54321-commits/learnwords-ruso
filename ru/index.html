@@ -381,5 +381,52 @@ renderThemes=function(){
 $('startBtn').onclick=()=>renderThemes();
 })();
 </script>
+<style>#upd{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:25;width:min(492px,calc(100% - 28px));height:58px;font-size:19px;box-shadow:0 6px 20px #0004}
+.hasupd .scr{padding-bottom:84px}.hasupd #pic{width:min(100%,calc(100dvh - 440px))}.hasupd #cnt{margin:0}</style>
+<button class="btn blue" id="upd">🔄 Есть обновление · Обновить</button>
+<script>
+// обновление приложения: само, когда человек ничего не делает; иначе кнопка; во время теста — тишина
+(()=>{
+if(!('serviceWorker' in navigator)||!window.caches)return;
+const MY='1e928463',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
+let next=null,fresh=Date.now()+8000;
+const scr=()=>document.querySelector('.scr.on').id;
+const open=id=>g(id)&&getComputedStyle(g(id)).display!=='none';
+const test=()=>scr()==='qz'&&!g('res').classList.contains('on');
+const busy=()=>scr()==='qz'||open('endp')||open('dl')||open('how');
+const draw=()=>{const on=!!(next&&!test()&&!open('endp')&&!open('dl')&&!open('how'));g('upd').style.display=on?'flex':'none';document.body.classList.toggle('hasupd',on)};
+function apply(){
+  if(!next)return;
+  try{
+    sessionStorage.setItem('rwtried',next);
+    let s=scr();if(s==='qz')s='tests';
+    sessionStorage.setItem('rwpos',JSON.stringify({s,cur,tr:showTr,y:g(s).scrollTop}));
+  }catch(e){}
+  stopA();location.reload();
+}
+// не перезагружать по кругу, если уже пробовали эту версию
+const may=()=>{try{return sessionStorage.getItem('rwtried')!==next}catch(e){return false}};
+function ready(){if(!busy()&&may()&&(Date.now()<fresh||scr()==='home'))apply();else draw()}
+sw.addEventListener('message',e=>{const v=e.data&&e.data.ver;if(v&&v!==MY){next=v;ready()}});sw.startMessages();
+const ask=()=>{if(sw.controller)sw.controller.postMessage('ver')};
+const check=()=>{ask();sw.getRegistration().then(r=>r&&r.update()).catch(()=>{})};
+sw.addEventListener('controllerchange',ask);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){fresh=Date.now()+8000;if(next)ready();check()}});
+addEventListener('online',check);setInterval(()=>{if(!document.hidden)check()},900000);
+addEventListener('pointerdown',()=>{fresh=0},true);
+// переход на спокойный экран — можно обновиться
+const base=show;
+show=function(id){base(id);if(next)setTimeout(()=>{if(['home','themes','ports','tests'].includes(scr())&&!busy()&&may())apply();else draw()},0)};
+addEventListener('click',()=>setTimeout(draw,50));setInterval(draw,1000);
+g('upd').onclick=apply;
+// вернуть человека туда, где был
+try{
+  const p=JSON.parse(sessionStorage.getItem('rwpos'));sessionStorage.removeItem('rwpos');
+  if(p){Object.assign(cur,p.cur);showTr=p.tr;g('tgTr').classList.toggle('on',showTr);
+    ({themes:renderThemes,ports:renderPorts,card:renderCard,tests:renderTests}[p.s]||renderHome)();g(p.s).scrollTop=p.y}
+}catch(e){renderHome()}
+sw.ready.then(check);
+})();
+</script>
 
 </body></html>
