@@ -306,5 +306,71 @@ b.onclick=async()=>{
 $('howDone').onclick=hide;$('howClose').onclick=()=>$('how').style.display='none';
 })();
 </script>
+<style>
+#dl{display:none;position:fixed;inset:0;z-index:35;background:rgba(31,35,40,.55);align-items:flex-end;justify-content:center}
+#dl>div{width:min(520px,100%);background:var(--bg);border-radius:28px 28px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;text-align:center}
+#dl h2{margin:0;font-size:23px}#dl p{margin:0;color:var(--mut);font-size:17px}#dl .bar{height:16px}#dl .btn{height:54px;font-size:18px}
+.tile .saved{color:var(--okE);font-weight:800}
+</style>
+<div id="dl"><div><h2 id="dlT"></h2><div class="bar" id="dlB"><i id="dlI" style="width:0"></i></div><p id="dlP"></p>
+<button class="btn" id="dlR">Intentar otra vez</button><button class="btn white" id="dlC">Cancelar</button></div></div>
+<script>
+// тема целиком скачивается в телефон и только потом открывается
+(()=>{
+if(!('serviceWorker' in navigator)||!window.caches)return;
+navigator.serviceWorker.register('sw.js').catch(()=>{});
+const abs=u=>new URL(u,location.href).href, bare=u=>u.split('?')[0];
+const urls=th=>th.words.flatMap(w=>[IMGS[w.img],AUD[w.img]]).map(abs);
+const saved=async()=>new Set((await (await caches.open('rw-media')).keys()).map(r=>r.url));
+let job=null;
+const close=()=>{if(job){job.abort();job=null}$('dl').style.display='none'};
+async function open(th){
+  const go=()=>{cur.t=th.id;renderPorts()};
+  let have;try{have=await saved()}catch(e){return go()}
+  const all=urls(th),need=all.filter(u=>!have.has(u));
+  if(!need.length)return go();
+  // тема уже есть, но часть файлов обновилась: без интернета открываем старую
+  const old=new Set([...have].map(bare)),hadAll=all.every(u=>old.has(bare(u)));
+  if(hadAll&&!navigator.onLine)return go();
+  close();const my=job=new AbortController();
+  $('dl').style.display='flex';$('dlR').style.display='none';$('dlB').style.display='';
+  $('dlT').textContent='Descargando: '+th.es;
+  let n=all.length-need.length,bad=false;
+  const draw=()=>{const p=Math.floor(n/all.length*100);$('dlI').style.width=p+'%';$('dlP').textContent=p+' %'};draw();
+  try{
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    const c=await caches.open('rw-media');let i=0;
+    const one=async()=>{while(i<need.length&&!bad&&job===my){
+      const u=need[i++];
+      const t=new AbortController(),stop=()=>t.abort(),tm=setTimeout(stop,30000);my.signal.addEventListener('abort',stop);
+      try{
+        const r=await fetch(u,{cache:'reload',signal:t.signal});if(r.status!==200)throw 0;
+        await c.put(u,r);
+        for(const k of await c.keys(u,{ignoreSearch:true}))if(k.url!==u)await c.delete(k);
+        n++;if(job===my)draw();
+      }catch(e){bad=true}finally{clearTimeout(tm);my.signal.removeEventListener('abort',stop)}
+    }};
+    await Promise.all([1,2,3,4,5,6].map(one));
+  }catch(e){bad=true}
+  if(job!==my)return;
+  if(!bad){close();return go()}
+  if(hadAll){close();return go()}
+  $('dlT').textContent=navigator.onLine?'No se pudo descargar':'Se necesita internet';
+  $('dlB').style.display='none';
+  $('dlP').textContent='Conéctate a internet para descargar este tema. Después funcionará sin conexión.';
+  $('dlR').style.display='';$('dlR').onclick=()=>open(th);
+}
+$('dlC').onclick=close;
+const base=renderThemes;
+renderThemes=function(){
+  base();
+  const tiles=[...$('tg').children];
+  tiles.forEach((b,i)=>b.onclick=()=>open(THEMES[i]));
+  saved().then(have=>{const old=new Set([...have].map(bare));tiles.forEach((b,i)=>{
+    if(urls(THEMES[i]).every(u=>old.has(bare(u))))b.querySelector('small').insertAdjacentHTML('afterend','<small class="saved">✓ Descargado</small>')})}).catch(()=>{});
+};
+$('startBtn').onclick=()=>renderThemes();
+})();
+</script>
 
 </body></html>
