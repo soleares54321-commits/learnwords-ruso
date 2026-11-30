@@ -1,7 +1,7 @@
 // офлайн: оболочка приложения + скачанные темы. VER, MEDIA подставляет собрать_github.py
-const VER='b0026405',COVERS=["img/food_000.jpg?v=0aa4012d", "img/animals_000.jpg?v=350a5700", "img/clothing_000.jpg?v=2c3da679", "img/transport_000.jpg?v=44dc6fbd", "img/body_000.jpg?v=643112a1", "img/city_000.jpg?v=7608ef48", "img/home_000.jpg?v=014d4e6e", "img/kitchen_000.jpg?v=0487ef40", "img/adjectives_000.jpg?v=ed347781", "img/appliances_000.jpg?v=36c45646", "img/basics_000.jpg?v=8542e89d", "img/bathroom_000.jpg?v=394ede20", "img/colors_000.jpg?v=be6e0531", "img/cosmetics_000.jpg?v=a6727c4e", "img/phrasal_000.jpg?v=0e89a75c", "img/verbs_000.jpg?v=c484cca8"];
+const VER='621ca302',COVERS=["img/food_000.jpg?v=0aa4012d", "img/animals_000.jpg?v=350a5700", "img/clothing_000.jpg?v=2c3da679", "img/transport_000.jpg?v=44dc6fbd", "img/body_000.jpg?v=643112a1", "img/city_000.jpg?v=7608ef48", "img/home_000.jpg?v=014d4e6e", "img/kitchen_000.jpg?v=0487ef40", "img/adjectives_000.jpg?v=ed347781", "img/appliances_000.jpg?v=36c45646", "img/basics_000.jpg?v=8542e89d", "img/bathroom_000.jpg?v=394ede20", "img/colors_000.jpg?v=be6e0531", "img/cosmetics_000.jpg?v=a6727c4e", "img/phrasal_000.jpg?v=0e89a75c", "img/verbs_000.jpg?v=c484cca8"];
 const SHELL='rw-shell-'+VER,MEDIA='rw-media';
-const FILES=['./','data.js','media.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const FILES=['./','data.js','media.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','ru/','ru/manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(SHELL);await c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})));
   const m=await caches.open(MEDIA);
@@ -26,7 +26,7 @@ async function media(req){
 }
 // оболочка: сначала свежая из сети (не дольше 3 с), без сети — сохранённая
 async function shell(req){
-  const c=await caches.open(SHELL),key=req.mode==='navigate'?'./':req.url;
+  const c=await caches.open(SHELL),key=req.mode==='navigate'?new URL(req.url).pathname.replace(/index\.html$/,''):req.url;
   const saved=await c.match(key,{ignoreSearch:true});
   const net=fetch(req.url,{cache:'no-cache'}).then(r=>{if(r.ok&&saved)c.put(key,r.clone());return r});
   if(!saved)return net;

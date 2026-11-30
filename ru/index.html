@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon-180.png"><meta name="theme-color" content="#f6efe5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Слова RU"><meta name="robots" content="noindex"><style>[hidden]{display:none!important}body{padding-top:env(safe-area-inset-top,0px)}.scr{height:calc(100dvh - env(safe-area-inset-top,0px))!important}</style></head><body>
+<title>Русские слова</title>
+<style>
+:root{--bg:#f6efe5;--ink:#1f2328;--mut:#4e535b;--teal:#0e7c7b;--tealE:#0a5b5a;--gold:#f2b632;--goldE:#c98f12;--blue:#3b6fd8;--blueE:#2a52a8;--whiteE:#ddd4c6;--ok:#3ddc84;--okE:#1fa35c;--bad:#e05a5a;--badE:#a83a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+.scr{display:none;max-width:520px;margin:0 auto;height:100dvh;overflow-y:auto;padding:10px 14px calc(14px + env(safe-area-inset-bottom));position:relative}
+.scr.on{display:flex;flex-direction:column;gap:10px}
+h1{margin:4px 0 6px;text-align:center;font-size:clamp(24px,7vw,32px);font-weight:800;line-height:1.1}
+h1 small{display:block;font-size:.5em;color:var(--mut);font-weight:600;margin-top:2px}
+.btn{border:0;cursor:pointer;color:#fff;font:inherit;font-weight:800;border-radius:20px;display:flex;align-items:center;justify-content:center;transition:transform .08s,border-bottom-width .08s;background:var(--teal);border-bottom:6px solid var(--tealE)}
+.btn:active{transform:translateY(4px);border-bottom-width:2px}
+.btn.gold{background:var(--gold);border-bottom-color:var(--goldE)}
+.btn.blue{background:var(--blue);border-bottom-color:var(--blueE)}
+.btn.white{background:#fff;color:var(--ink);border-bottom-color:var(--whiteE)}
+.btn.off{background:#e2dccf;color:#a39c8f;border-bottom-color:#d0c8b8;pointer-events:none}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;flex:none}.top>:first-child{justify-self:start}.top>:last-child{justify-self:end}.top{position:sticky;top:-10px;z-index:5;background:var(--bg);margin:-10px -14px 0;padding:10px 14px 6px}.tg.hm{background:var(--gold);border-bottom-color:var(--goldE);font-size:15px;padding:8px 14px}
+.tg{border:0;font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:7px 12px;background:#fff;color:var(--ink);border-bottom:4px solid var(--whiteE);cursor:pointer}
+.tg:active{transform:translateY(2px)}
+/* главная */
+#home{justify-content:center;text-align:center;gap:16px}
+#home .logo{font-size:clamp(34px,10vw,48px);font-weight:900;color:var(--teal);line-height:1}
+#home .sub{color:var(--mut);font-size:clamp(16px,4.5vw,19px)}
+#startBtn{height:clamp(120px,24dvh,170px);font-size:clamp(34px,10vw,46px);border-radius:30px;border-bottom-width:9px;position:relative;overflow:hidden}
+#startBtn::after{content:'';position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(#fff5,#fff0)}
+.stat{background:#fff;border-radius:20px;border-bottom:5px solid var(--whiteE);padding:12px 14px;text-align:left}
+.stat b{font-size:17px}.bar{height:12px;border-radius:8px;background:#ece4d6;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:8px;transition:width .4s}
+.stat span{color:var(--mut);font-size:14px;display:block;margin-top:6px}
+/* плитки */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border:0;border-bottom:6px solid var(--whiteE);border-radius:22px;padding:10px;text-align:center;font:inherit;color:var(--ink);cursor:pointer}
+.tile img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#eee;display:block}
+.tile b{display:block;margin-top:8px;font-size:clamp(17px,4.8vw,20px)}
+.tile small{display:block;color:var(--mut);margin-top:2px;font-size:13px}
+.tile .bar{height:9px;margin-top:7px}
+.tile:active{transform:translateY(3px);border-bottom-width:3px}
+.rw{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:22px}
+.rw .nm{width:42px;height:42px;border-radius:50%;background:#efe7d9;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.rw .tx{flex:1}.rw .tx b{font-size:clamp(17px,4.8vw,20px);display:block}.rw .tx small{color:var(--mut);font-size:13px}
+.rw.done .nm{background:var(--ok);color:#fff}
+.rw .tt{flex:none;font-size:20px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:10px;background:#efe7d9;color:var(--mut)}.chip.ok{background:var(--ok);color:#fff}.chip.part{background:#fde9b8;color:#7a5a0a}
+.rw.done{border-bottom-color:var(--okE)}
+/* карточка */
+#card{gap:8px}
+#pic{width:min(100%,calc(100dvh - 330px));min-width:200px;aspect-ratio:1/1;align-self:center;border-radius:22px;overflow:hidden;background:#ddd;flex:none;border-bottom:6px solid var(--whiteE)}
+#pic img{width:100%;height:100%;object-fit:cover;display:block}
+#wd{background:#fff;border-radius:22px;border-bottom:5px solid var(--whiteE);padding:8px 14px;text-align:center;flex:none}
+#wd b{display:block;white-space:nowrap;overflow:hidden;font-size:clamp(30px,9vw,44px);font-weight:900;line-height:1.1}
+#wd span{display:block;white-space:nowrap;overflow:hidden;color:var(--mut);font-size:clamp(17px,5vw,22px);margin-top:3px;font-weight:600}
+#wd span.hid{visibility:hidden}
+#cnt{text-align:center;color:var(--mut);font-size:15px;flex:none}
+.row{display:flex;gap:10px;flex:none}.row .btn{flex:1;height:clamp(50px,8dvh,62px);font-size:24px}
+.tgs{display:flex;gap:8px;justify-content:center;flex:none}.tgs .tg.on{background:var(--teal);color:#fff;border-bottom-color:var(--tealE)}
+/* тесты */
+#qz{gap:8px}
+#qh{display:flex;justify-content:space-between;font-weight:800;font-size:17px;color:var(--mut);flex:none}#qs{color:var(--teal)}
+#qq{white-space:nowrap;overflow:hidden;background:#fff;border-bottom:5px solid var(--whiteE);border-radius:18px;padding:10px 14px;text-align:center;font-weight:800;font-size:clamp(24px,7vw,34px);flex:none}
+#qp{width:min(46%,calc(100dvh - 520px));min-width:120px;aspect-ratio:1/1;align-self:center;border-radius:16px;background:#ddd center/cover;flex:none}
+#qo{display:flex;flex-direction:column;gap:7px;flex:none}
+#qo button{background:#fff;border:0;border-bottom:5px solid var(--whiteE);border-radius:16px;padding:9px 12px;font:inherit;font-weight:700;font-size:clamp(17px,4.6vw,20px);text-align:left;cursor:pointer;color:var(--ink);min-height:50px}
+#qo.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}#qo.pics button{padding:5px;min-height:0}#qo.pics img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
+#qo button.ok{background:var(--ok);border-bottom-color:var(--okE);color:#fff}#qo button.bad{background:var(--bad);border-bottom-color:var(--badE);color:#fff}
+#qo.lock{pointer-events:none}
+#res{margin:auto;text-align:center;gap:12px;display:none;flex-direction:column}#res.on{display:flex}#res h2{font-size:36px;margin:0}#res p{margin:0;color:var(--mut);font-size:19px}#res .btn{height:58px;font-size:20px}
+.tests{display:flex;gap:8px;flex:none}.tests .btn{flex:1;height:54px;font-size:18px}
+.tests .btn.ok{background:var(--ok);border-bottom-color:var(--okE)}
+</style>
+
+<div id="home" class="scr on">
+  <div class="logo">Русские слова</div>
+  <div class="sub">Учим слова с картинками</div>
+  <button class="btn" id="startBtn">Начать</button>
+  <div class="stat"><b id="hs1"></b><div class="bar"><i id="hbar"></i></div><span id="hs2"></span></div>
+  <button class="tg" id="reset" style="align-self:center;opacity:.6">Сбросить прогресс</button>
+</div>
+
+<div id="themes" class="scr">
+  <div class="top"><button class="tg" data-go="home">‹ Назад</button><button class="tg hm" data-home>🏠 На главную</button><span></span></div>
+  <h1>Темы<small>Выберите тему</small></h1>
+  <div class="g2" id="tg"></div>
+</div>
+
+<div id="ports" class="scr">
+  <div class="top"><button class="tg" data-go="themes">‹ Темы</button><button class="tg hm" data-home>🏠 На главную</button><span></span></div>
+  <h1 id="pt">Тема<small id="pts"></small></h1>
+  <div id="pl" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+
+<div id="card" class="scr">
+  <div class="top"><button class="tg" id="cb">‹ Назад</button><button class="tg hm" data-home>🏠 На главную</button><button class="tg" id="ctests">Тесты</button></div>
+  <div id="cnt"></div>
+  <div id="pic"><img id="pi" alt=""></div>
+  <div id="wd"><b id="w1"></b><span id="w2"></span></div>
+  <div class="tgs"><button class="tg on" id="tgTr">Перевод</button><label class="tg" id="badL" hidden style="display:flex;align-items:center;gap:7px"><input type="checkbox" id="bad" style="width:20px;height:20px;accent-color:#e05a5a">Звучит плохо</label></div>
+  <div class="row"><button class="btn blue" id="prev">‹</button><button class="btn gold" id="snd">🔊</button><button class="btn" id="next">›</button></div>
+</div>
+
+<div id="endp" style="display:none;position:fixed;inset:0;z-index:30;background:rgba(31,35,40,.55);align-items:flex-end;justify-content:center">
+  <div style="width:min(520px,100%);background:var(--bg);border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px">
+    <div style="text-align:center;font-weight:800;font-size:24px">Все слова просмотрены! 🎉</div>
+    <button class="btn" id="eT" style="height:58px;font-size:20px">Перейти к тестам</button>
+    <button class="btn gold" id="eR" style="height:54px;font-size:18px">Повторить слова</button>
+    <button class="btn white" id="eB" style="height:54px;font-size:18px">Назад к наборам</button>
+  </div>
+</div>
+<div id="tests" class="scr">
+  <div class="top"><button class="tg" id="tbk">‹ Назад</button><button class="tg hm" data-home>🏠 На главную</button><span></span></div>
+  <h1 id="tsT">Тесты<small>Пройдите все 4 теста — набор засчитается</small></h1>
+  <div id="tl" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+
+<div id="qz" class="scr">
+  <div class="top"><button class="tg" id="qbk">‹ Выйти</button><button class="tg hm" data-home>🏠 На главную</button><span></span></div>
+  <div id="qh"><span id="qn"></span><span id="qs"></span></div>
+  <div id="qq"></div><div id="qp"></div><div id="qo"></div>
+  <div id="res"><h2 id="rh"></h2><p id="rp"></p><button class="btn" id="rn">Дальше</button><button class="btn white" id="rr">Ещё раз</button></div>
+</div>
+
+<script src="../data.js"></script><script src="../media.js"></script><script>for(const o of [IMGS,AUD])for(const k in o)o[k]="../"+o[k]</script>
+<script>
+const $=id=>document.getElementById(id);
+const PER=10, NT=4;
+const TNAMES=[['Слово → перевод','Русское слово: выберите перевод'],['Картинка → слово','Что на картинке?'],['Перевод → слово','Выберите русское слово'],['Слово → картинка','Найдите картинку']];
+let S={};try{S=JSON.parse(localStorage.getItem('rw1ru')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('rw1ru',JSON.stringify(S))}catch(e){}}
+function mask(t,p){return (S[t]&&S[t][p])||0}
+function setBit(t,p,i){S[t]=S[t]||{};S[t][p]=mask(t,p)|(1<<i);save()}
+function portDone(t,p){return mask(t,p)===15&&bits(lmask(t,p))===PER}
+function lmask(t,p){return (S.l&&S.l[t]&&S.l[t][p])||0}
+function setL(t,p,i){S.l=S.l||{};S.l[t]=S.l[t]||{};const o=S.l[t][p]||0,n=o|(1<<i);if(n!==o){S.l[t][p]=n;save()}}
+function chip(txt,done,n,tot){return '<span class="chip '+(done?'ok':n?'part':'')+'">'+(done?'✓ ':'')+txt+(done?'':' '+n+'/'+tot)+'</span>'}
+function nPorts(th){return th.words.length/PER}
+function themeDone(th){let n=0;for(let p=0;p<nPorts(th);p++)if(portDone(th.id,p))n++;return n}
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0);$(id).scrollTop=0}
+const img=n=>IMGS[n];
+let cur={t:null,p:0,i:0,fromTests:false};
+const TH=id=>THEMES.find(x=>x.id===id);
+function pl(n,a,b,c){n=Math.abs(n)%100;const k=n%10;if(n>10&&n<20)return c;if(k>1&&k<5)return b;if(k===1)return a;return c}
+
+function renderHome(){
+  let tot=0,done=0,words=0;
+  THEMES.forEach(th=>{tot+=nPorts(th);done+=themeDone(th);words+=th.words.length});
+  $('hs1').textContent='Слов: '+words;
+  $('hbar').style.width=(tot?done/tot*100:0)+'%';
+  $('hs2').textContent='Наборов пройдено: '+done+' из '+tot;
+  show('home');
+}
+function renderThemes(){
+  const g=$('tg');g.innerHTML='';
+  THEMES.forEach(th=>{
+    const b=document.createElement('button');b.className='tile';
+    const d=themeDone(th),n=nPorts(th);
+    b.innerHTML='<img src="'+img(th.words[0].img)+'"><b>'+th.nr+'</b><small>'+d*PER+' / '+th.words.length+' слов</small><div class="bar"><i style="width:'+d/n*100+'%"></i></div>';
+    b.onclick=()=>{cur.t=th.id;renderPorts()};g.appendChild(b);
+  });
+  show('themes');
+}
+function renderPorts(){
+  const th=TH(cur.t);$('pt').innerHTML=th.nr+'<small>'+themeDone(th)+' из '+nPorts(th)+' наборов пройдено</small>';
+  const l=$('pl');l.innerHTML='';
+  for(let p=0;p<nPorts(th);p++){
+    const m=mask(th.id,p),lw=bits(lmask(th.id,p)),ok=portDone(th.id,p);
+    const b=document.createElement('button');b.className='tile rw'+(ok?' done':'');
+    const ws=th.words.slice(p*PER,p*PER+PER);
+    b.innerHTML='<div class="nm">'+(ok?'✓':p+1)+'</div><div class="tx"><b>Набор '+(p+1)+'</b><small>'+ws.slice(0,3).map(w=>w.ru).join(', ')+'…</small><div class="chips">'+chip('Слова',lw===PER,lw,PER)+chip('Тесты',m===15,bits(m),4)+'</div></div><div class="tt">›</div>';
+    b.onclick=()=>{cur.p=p;cur.i=0;S.at=S.at||{};S.at[th.id]=p;save();renderCard()};l.appendChild(b);
+  }
+  show('ports');
+  // вернуться к тому набору, который открывали последним
+  const el=l.children[(S.at&&S.at[th.id])||0],sc=$('ports');
+  if(el&&el!==l.firstChild)sc.scrollTop=el.offsetTop-(sc.clientHeight-el.offsetHeight)/2;
+}
+function bits(m){let n=0;while(m){n+=m&1;m>>=1}return n}
+function words(){return TH(cur.t).words.slice(cur.p*PER,cur.p*PER+PER)}
+let showTr=true;
+let BAD={},FDB=null;
+(async()=>{try{const u=await claude.use('user');if(u&&await u.isOwner())$('badL').hidden=false}catch(e){}})();
+try{BAD=JSON.parse(localStorage.getItem('rwbad')||'{}')}catch(e){}
+(async()=>{try{const db=await claude.use('db');if(!db)return;FDB=db.collection('flags');FDB.onSnapshot(sn=>{const o={};sn.docs.forEach(d=>{if(d.exists)o[d.id]=1});BAD=o;try{localStorage.setItem('rwbad',JSON.stringify(o))}catch(e){}if($('card').classList.contains('on'))$('bad').checked=!!BAD[words()[cur.i].img]},e=>{FDB=null})}catch(e){FDB=null}})();
+$('bad').onchange=()=>{const k=words()[cur.i].img,on=$('bad').checked;if(on)BAD[k]=1;else delete BAD[k];try{localStorage.setItem('rwbad',JSON.stringify(BAD))}catch(e){}if(FDB){const r=FDB.doc(k);(on?r.set({bad:true}):r.delete()).catch(()=>{})}};
+function fit(el){if(!el||!el.offsetParent)return;el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&fs>11){fs-=1;el.style.fontSize=fs+'px'}}
+function fitAll(){fit($('w1'));fit($('w2'));fit($('qq'))}
+window.addEventListener('resize',fitAll);
+function renderCard(){
+  const w=words()[cur.i];$('bad').checked=!!BAD[w.img];
+  $('pi').src=img(w.img);$('w1').textContent=w.ru;$('w2').textContent=w.es;$('w2').classList.toggle('hid',!showTr);
+  $('cnt').textContent=TH(cur.t).nr+' · набор '+(cur.p+1)+' · слово '+(cur.i+1)+' из '+PER;
+  $('prev').classList.toggle('off',cur.i===0);
+  $('next').textContent='›';
+  setL(cur.t,cur.p,cur.i);$('ctests').textContent=mask(cur.t,cur.p)===15?'Тесты ✓':'Тесты';
+  show('card');fitAll();playW(w);$('snd').classList.toggle('off',typeof AUD==='undefined'||!AUD[w.img]);
+}
+$('prev').onclick=()=>{if(cur.i>0){cur.i--;renderCard()}};
+function endP(on){$('endp').style.display=on?'flex':'none'}
+$('next').onclick=()=>{if(cur.i<PER-1){cur.i++;renderCard()}else{stopA();endP(true)}};
+$('eT').onclick=()=>{endP(false);renderTests()};
+$('eR').onclick=()=>{endP(false);cur.i=0;renderCard()};
+$('eB').onclick=()=>{endP(false);renderPorts()};
+$('tgTr').onclick=()=>{showTr=!showTr;$('tgTr').classList.toggle('on',showTr);renderCard()};
+$('cb').onclick=()=>renderPorts();
+$('ctests').onclick=()=>renderTests();
+function renderTests(){
+  $('ctests').textContent=mask(cur.t,cur.p)===15?'Тесты ✓':'Тесты';
+  const m=mask(cur.t,cur.p);const l=$('tl');l.innerHTML='';
+  TNAMES.forEach((n,i)=>{
+    const b=document.createElement('button');b.className='tile rw'+(m>>i&1?' done':'');
+    b.innerHTML='<div class="nm">'+(m>>i&1?'✓':i+1)+'</div><div class="tx"><b>'+n[0]+'</b><small>'+n[1]+'</small></div><div class="tt">›</div>';
+    b.onclick=()=>startQuiz(i);l.appendChild(b);
+  });
+  $('tsT').innerHTML='Тесты · набор '+(cur.p+1)+'<small>'+(m===15?'Набор пройден ✅':'Пройдите все 4 теста — набор засчитается')+'</small>';
+  show('tests');
+}
+$('tbk').onclick=()=>renderPorts();
+/* тесты */
+let Q={};
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(ti){
+  const ws=shuf(words());
+  Q={ti,ws,i:0,score:0};
+  $('res').classList.remove('on');$('qq').style.display='';$('qo').style.display='';
+  show('qz');nextQ();
+}
+function distract(w,key,n){
+  const pool=shuf(TH(cur.t).words.filter(x=>x!==w&&x[key]!==w[key]));
+  const out=[];for(const x of pool){if(!out.some(y=>y[key]===x[key]))out.push(x);if(out.length===n)break}
+  return out;
+}
+function nextQ(){
+  if(Q.i>=Q.ws.length)return finish();
+  const w=Q.ws[Q.i],ti=Q.ti,qq=$('qq'),qp=$('qp'),qo=$('qo');
+  $('qn').textContent=TNAMES[ti][0]+' · '+(Q.i+1)+'/'+Q.ws.length;$('qs').textContent='✓ '+Q.score;
+  qo.className='';qo.innerHTML='';qp.style.display='none';qq.style.display='';
+  let opts,field;
+  if(ti===0){qq.textContent=w.ru;field='es'}
+  if(ti===1){qq.style.display='none';qp.style.display='';qp.style.backgroundImage='url('+img(w.img)+')';field='ru'}
+  if(ti===2){qq.textContent=w.es;field='ru'}
+  if(ti===3){qq.textContent=w.ru;field='img'}
+  fit(qq);
+  opts=shuf([w,...distract(w,field==='img'?'ru':field,3)]);
+  if(ti===3)qo.className='pics';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    if(ti===3)b.innerHTML='<img src="'+img(o.img)+'">';else b.textContent=o[field];
+    b.onclick=()=>{
+      qo.classList.add('lock');
+      const good=o===w;if(good){Q.score++;b.classList.add('ok')}else{b.classList.add('bad');[...qo.children].forEach((c,k)=>{if(opts[k]===w)c.classList.add('ok')})}
+      $('qs').textContent='✓ '+Q.score;
+      setTimeout(()=>{Q.i++;nextQ()},good?600:1300);
+    };
+    qo.appendChild(b);
+  });
+}
+function finish(){
+  const pass=Q.score>=Math.ceil(Q.ws.length*0.8);
+  $('qq').style.display='none';$('qp').style.display='none';$('qo').style.display='none';
+  $('res').classList.add('on');
+  $('rh').textContent=pass?'Отлично! 🎉':'Почти!';
+  $('rp').textContent=Q.score+' из '+Q.ws.length+(pass?' — тест пройден':' — нужно хотя бы 8, попробуйте ещё раз');
+  if(pass)setBit(cur.t,cur.p,Q.ti);
+  $('rn').textContent=pass?'К тестам':'К тестам';
+  $('rr').style.display=pass?'none':'';
+}
+$('rn').onclick=()=>renderTests();
+$('rr').onclick=()=>startQuiz(Q.ti);
+$('qbk').onclick=()=>renderTests();
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{stopA();endP(false);renderHome()});
+let V2=false,A=null;function stopA(){if(A){A.pause();A=null}}
+function playW(w){stopA();const s=typeof AUD!=='undefined'&&AUD[w.img];if(!s)return;A=new Audio(s);A.play().catch(()=>{})}
+$('snd').onclick=()=>playW(words()[cur.i]);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='home'?renderHome():renderThemes());
+$('startBtn').onclick=renderThemes;
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.s){S={};save();b.textContent='Сбросить прогресс';delete b.dataset.s;renderHome()}else{b.dataset.s=1;b.textContent='Нажмите ещё раз — сбросить всё';setTimeout(()=>{delete b.dataset.s;b.textContent='Сбросить прогресс'},3000)}};
+renderHome();
+</script>
+<style>
+#inst{position:absolute;top:12px;left:14px;right:14px;height:56px;font-size:19px;overflow:hidden}
+#inst::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-45%;transform:skewX(-20deg);background:linear-gradient(90deg,#fff0,#fffc,#fff0);animation:blik 3.5s ease-in-out infinite}
+@keyframes blik{0%,65%{left:-45%}95%,100%{left:130%}}
+#how{display:none;position:fixed;inset:0;z-index:40;background:rgba(31,35,40,.55);align-items:flex-end;justify-content:center}
+#how>div{width:min(520px,100%);background:var(--bg);border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.4;text-align:left}
+#how h2{margin:0;text-align:center;font-size:23px}#how ol{margin:0;padding-left:22px}#how li{margin:6px 0}#how small{color:var(--mut)}#how .btn{height:54px;font-size:18px;flex:none}
+</style>
+<div id="how"><div><h2>Добавить значок</h2><ol id="steps"></ol><small id="hn"></small>
+<button class="btn" id="howDone">Уже добавлен</button><button class="btn white" id="howClose">Закрыть</button></div></div>
+<script>
+// кнопка «значок на экран»: Android ставит сам, iPhone — только подсказка (Apple не даёт ставить кнопкой)
+(()=>{
+const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(app)return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+const b=document.createElement('button');b.className='btn gold';b.id='inst';b.textContent='📲 Добавить значок на экран';
+let ask=null,done=false;try{done=!!localStorage.getItem('rwinstru')}catch(e){}
+const hide=()=>{b.remove();$('how').style.display='none';try{localStorage.setItem('rwinstru','1')}catch(e){}};
+const put=()=>$('home').appendChild(b);
+if((ios||and)&&!done)put();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;put()});
+addEventListener('appinstalled',hide);
+b.onclick=async()=>{
+  if(ask){const e=ask;ask=null;e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')hide();return}
+  $('steps').innerHTML=(ios?['Нажмите <b>«Поделиться»</b> (квадрат со стрелкой ↑). Если не видно, сначала <b>•••</b>','Выберите <b>«На экран „Домой“»</b>','Нажмите <b>«Добавить»</b>']:['Нажмите меню <b>⋮</b> в браузере','Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>','Подтвердите']).map(t=>'<li>'+t+'</li>').join('');
+  $('hn').textContent='Если такого пункта нет, откройте эту ссылку в '+(ios?'Safari':'Chrome')+'.';
+  $('how').style.display='flex';
+};
+$('howDone').onclick=hide;$('howClose').onclick=()=>$('how').style.display='none';
+})();
+</script>
+<style>
+#dl{display:none;position:fixed;inset:0;z-index:35;background:rgba(31,35,40,.55);align-items:flex-end;justify-content:center}
+#dl>div{width:min(520px,100%);background:var(--bg);border-radius:28px 28px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;text-align:center}
+#dl h2{margin:0;font-size:23px}#dl p{margin:0;color:var(--mut);font-size:17px}#dl .bar{height:16px}#dl .btn{height:54px;font-size:18px}
+.tile .saved{color:var(--okE);font-weight:800}
+</style>
+<div id="dl"><div><h2 id="dlT"></h2><div class="bar" id="dlB"><i id="dlI" style="width:0"></i></div><p id="dlP"></p>
+<button class="btn" id="dlR">Попробовать ещё раз</button><button class="btn white" id="dlC">Отмена</button></div></div>
+<script>
+// тема целиком скачивается в телефон и только потом открывается
+(()=>{
+if(!('serviceWorker' in navigator)||!window.caches)return;
+navigator.serviceWorker.register('../sw.js').catch(()=>{});
+const abs=u=>new URL(u,location.href).href, bare=u=>u.split('?')[0];
+const urls=th=>th.words.flatMap(w=>[IMGS[w.img],AUD[w.img]]).map(abs);
+const saved=async()=>new Set((await (await caches.open('rw-media')).keys()).map(r=>r.url));
+let job=null;
+const close=()=>{if(job){job.abort();job=null}$('dl').style.display='none'};
+async function open(th){
+  const go=()=>{cur.t=th.id;renderPorts()};
+  let have;try{have=await saved()}catch(e){return go()}
+  const all=urls(th),need=all.filter(u=>!have.has(u));
+  if(!need.length)return go();
+  // тема уже есть, но часть файлов обновилась: без интернета открываем старую
+  const old=new Set([...have].map(bare)),hadAll=all.every(u=>old.has(bare(u)));
+  if(hadAll&&!navigator.onLine)return go();
+  close();const my=job=new AbortController();
+  $('dl').style.display='flex';$('dlR').style.display='none';$('dlB').style.display='';
+  $('dlT').textContent='Загрузка: '+th.nr;
+  let n=all.length-need.length,bad=false;
+  const draw=()=>{const p=Math.floor(n/all.length*100);$('dlI').style.width=p+'%';$('dlP').textContent=p+' %'};draw();
+  try{
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    const c=await caches.open('rw-media');let i=0;
+    const one=async()=>{while(i<need.length&&!bad&&job===my){
+      const u=need[i++];
+      const t=new AbortController(),stop=()=>t.abort(),tm=setTimeout(stop,30000);my.signal.addEventListener('abort',stop);
+      try{
+        const r=await fetch(u,{cache:'reload',signal:t.signal});if(r.status!==200)throw 0;
+        await c.put(u,r);
+        for(const k of await c.keys(u,{ignoreSearch:true}))if(k.url!==u)await c.delete(k);
+        n++;if(job===my)draw();
+      }catch(e){bad=true}finally{clearTimeout(tm);my.signal.removeEventListener('abort',stop)}
+    }};
+    await Promise.all([1,2,3,4,5,6].map(one));
+  }catch(e){bad=true}
+  if(job!==my)return;
+  if(!bad){close();return go()}
+  if(hadAll){close();return go()}
+  $('dlT').textContent=navigator.onLine?'Не удалось скачать':'Нужен интернет';
+  $('dlB').style.display='none';
+  $('dlP').textContent='Подключитесь к интернету, чтобы скачать тему. Потом она будет работать без интернета.';
+  $('dlR').style.display='';$('dlR').onclick=()=>open(th);
+}
+$('dlC').onclick=close;
+const base=renderThemes;
+renderThemes=function(){
+  base();
+  const tiles=[...$('tg').children];
+  tiles.forEach((b,i)=>b.onclick=()=>open(THEMES[i]));
+  saved().then(have=>{const old=new Set([...have].map(bare));tiles.forEach((b,i)=>{
+    if(urls(THEMES[i]).every(u=>old.has(bare(u))))b.querySelector('small').insertAdjacentHTML('afterend','<small class="saved">✓ Скачано</small>')})}).catch(()=>{});
+};
+$('startBtn').onclick=()=>renderThemes();
+})();
+</script>
+
+</body></html>
