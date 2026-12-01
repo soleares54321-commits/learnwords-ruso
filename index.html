@@ -81,7 +81,7 @@ h1 small{font-size:clamp(17px,4.8vw,20px)}
   <div class="logo">Palabras en ruso</div>
   <div class="sub">Aprende palabras con imágenes</div>
   <button class="btn" id="startBtn">Empezar</button>
-  <div class="stat"><b id="hs1"></b><div class="bar"><i id="hbar"></i></div><span id="hs2"></span></div>
+  <div class="stat"><b id="hs1"></b><div class="bar"><i id="hbar"></i></div><span id="hs2"></span><p id="hint" style="margin:10px 0 0;font-size:20px;line-height:1.4;color:var(--ink,#1f2328)">Un grupo cuenta cuando has <b>escuchado todas sus palabras</b> y <b>superado las 4 pruebas</b>.</p></div>
   <button class="tg" id="reset" style="align-self:center;opacity:.6">Borrar el progreso</button>
 </div>
 
@@ -154,6 +154,7 @@ function renderHome(){
   $('hs1').textContent='Palabras: '+words;
   $('hbar').style.width=(tot?done/tot*100:0)+'%';
   $('hs2').textContent='Grupos completados: '+done+' de '+tot;
+  $('hint').hidden=done>0;
   show('home');
 }
 function renderThemes(){
@@ -388,7 +389,7 @@ $('startBtn').onclick=()=>renderThemes();
 // обновление приложения: само, когда человек ничего не делает; иначе кнопка; во время теста — тишина
 (()=>{
 if(!('serviceWorker' in navigator)||!window.caches)return;
-const MY='6933227b',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
+const MY='8e99c821',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
 let next=null,fresh=Date.now()+8000;
 const scr=()=>document.querySelector('.scr.on').id;
 const open=id=>g(id)&&getComputedStyle(g(id)).display!=='none';
@@ -426,6 +427,30 @@ try{
     ({themes:renderThemes,ports:renderPorts,card:renderCard,tests:renderTests}[p.s]||renderHome)();g(p.s).scrollTop=p.y}
 }catch(e){renderHome()}
 sw.ready.then(check);
+})();
+</script>
+<script>
+// тихая отправка «сколько слов засчитано» в Google-таблицу Олега (форма «Русский веб — прогресс», 01.12)
+(()=>{
+if(!location.hostname.endsWith('github.io'))return;
+const URL_='https://docs.google.com/forms/d/e/1FAIpQLScErI5PmkBI65hDjeKoG5V7PA3OImdOxpXQnZ6i-XrJRsmGLQ/formResponse';
+const lang=document.documentElement.lang,KEY='rwsent'+lang,ua=navigator.userAgent;
+let busy=false;
+async function send(){
+  if(busy||!navigator.onLine)return;
+  try{
+    const words=THEMES.reduce((n,t)=>n+themeDone(t),0)*PER;
+    if(!words||String(words)===localStorage.getItem(KEY))return;
+    let id=localStorage.getItem('rwid');
+    if(!id){id=Math.random().toString(36).slice(2,6);localStorage.setItem('rwid',id)}
+    const who=(lang==='ru'?'русская':'испанская')+' · '+(/iPhone|iPad/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'компьютер')+' · '+id;
+    busy=true;
+    await fetch(URL_,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1633678706':words,'entry.1739368533':who})});
+    localStorage.setItem(KEY,words);
+  }catch(e){}
+  busy=false;
+}
+setInterval(send,5000);addEventListener('online',send);send();
 })();
 </script>
 
