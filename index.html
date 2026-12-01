@@ -289,7 +289,7 @@ renderHome();
 @keyframes blik{0%,65%{left:-45%}95%,100%{left:130%}}
 #how{display:none;position:fixed;inset:0;z-index:40;background:rgba(31,35,40,.55);align-items:flex-end;justify-content:center}
 #how>div{width:min(520px,100%);background:var(--bg);border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:1.4;text-align:left}
-#how h2{margin:0;text-align:center;font-size:23px}#how ol{margin:0;padding-left:22px}#how li{margin:6px 0}#how small{color:var(--mut)}#how .btn{height:54px;font-size:18px;flex:none}
+#how h2{margin:0;text-align:center;font-size:23px}#how ol{margin:0;padding-left:22px}#how li{margin:6px 0}#how small{color:var(--mut)}#how .ic{width:30px;height:30px;vertical-align:middle;margin-left:6px}#how .btn{height:54px;font-size:18px;flex:none}
 </style>
 <div id="how"><div><h2>Añadir el icono</h2><ol id="steps"></ol><small id="hn"></small>
 <button class="btn" id="howDone">Ya está añadido</button><button class="btn white" id="howClose">Cerrar</button></div></div>
@@ -308,7 +308,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;put()});
 addEventListener('appinstalled',hide);
 b.onclick=async()=>{
   if(ask){const e=ask;ask=null;e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')hide();return}
-  $('steps').innerHTML=(ios?['Pulsa <b>Compartir</b> (cuadrado con flecha ↑). Si no lo ves, pulsa primero <b>•••</b>','Elige <b>«Añadir a pantalla de inicio»</b>','Pulsa <b>«Añadir»</b>']:['Pulsa el menú <b>⋮</b> del navegador','Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>','Confirma']).map(t=>'<li>'+t+'</li>').join('');
+  $('steps').innerHTML=(ios?['Abajo pulsa <b>•••</b> (tres puntos)','Pulsa <b>«Compartir»</b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6v12h12V9h-2M12 15V2M8 6l4-4 4 4"/></svg>','Pulsa <b>«Ver más»</b><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#8e8e93"/><path d="M7 10l5 5 5-5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>','Elige <b>«Añadir a pantalla de inicio»</b>','Pulsa <b>«Añadir»</b>','Abre el nuevo icono <b>«Ruso»</b>']:['Pulsa el menú <b>⋮</b> del navegador','Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>','Confirma']).map(t=>'<li>'+t+'</li>').join('');
   $('hn').textContent='Si no aparece esa opción, abre este enlace en '+(ios?'Safari':'Chrome')+'.';
   $('how').style.display='flex';
 };
@@ -388,7 +388,7 @@ $('startBtn').onclick=()=>renderThemes();
 // обновление приложения: само, когда человек ничего не делает; иначе кнопка; во время теста — тишина
 (()=>{
 if(!('serviceWorker' in navigator)||!window.caches)return;
-const MY='1e928463',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
+const MY='0111a095',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
 let next=null,fresh=Date.now()+8000;
 const scr=()=>document.querySelector('.scr.on').id;
 const open=id=>g(id)&&getComputedStyle(g(id)).display!=='none';
