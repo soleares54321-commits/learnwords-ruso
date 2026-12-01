@@ -263,11 +263,11 @@ function nextQ(){
   });
 }
 function finish(){
-  const pass=Q.score>=Math.ceil(Q.ws.length*0.8);
+  const pass=Q.score>=1; // ТЕСТ-ПОРОГ (01.12, только ru/): обычный — Math.ceil(Q.ws.length*0.8)
   $('qq').style.display='none';$('qp').style.display='none';$('qo').style.display='none';
   $('res').classList.add('on');
   $('rh').textContent=pass?'Отлично! 🎉':'Почти!';
-  $('rp').textContent=Q.score+' из '+Q.ws.length+(pass?' — тест пройден':' — нужно хотя бы 8, попробуйте ещё раз');
+  $('rp').textContent=Q.score+' из '+Q.ws.length+(pass?' — тест пройден':' — нужен хотя бы 1, попробуйте ещё раз');
   if(pass)setBit(cur.t,cur.p,Q.ti);
   $('rn').textContent=pass?'К тестам':'К тестам';
   $('rr').style.display=pass?'none':'';
@@ -389,7 +389,7 @@ $('startBtn').onclick=()=>renderThemes();
 // обновление приложения: само, когда человек ничего не делает; иначе кнопка; во время теста — тишина
 (()=>{
 if(!('serviceWorker' in navigator)||!window.caches)return;
-const MY='8e99c821',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
+const MY='996fe25d',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
 let next=null,fresh=Date.now()+8000;
 const scr=()=>document.querySelector('.scr.on').id;
 const open=id=>g(id)&&getComputedStyle(g(id)).display!=='none';
