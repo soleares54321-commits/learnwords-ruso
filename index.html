@@ -63,6 +63,8 @@ h1 small{display:block;font-size:.5em;color:var(--mut);font-weight:600;margin-to
 #qo.pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}#qo.pics button{padding:5px;min-height:0}#qo.pics img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
 #qo button.ok{background:var(--ok);border-bottom-color:var(--okE);color:#fff}#qo button.bad{background:var(--bad);border-bottom-color:var(--badE);color:#fff}
 #qo.lock{pointer-events:none}
+#qo.pics button{position:relative}#qo.pics button:is(.ok,.bad)::after{content:'';position:absolute;inset:5px;border-radius:12px;background:var(--ok);opacity:.55}#qo.pics button.bad::after{background:var(--bad)}
+#res.on{width:100%}#parrot{height:min(38dvh,320px);object-fit:contain;margin:0 auto}
 #res{margin:auto;text-align:center;gap:12px;display:none;flex-direction:column}#res.on{display:flex}#res h2{font-size:36px;margin:0}#res p{margin:0;color:var(--mut);font-size:19px}#res .btn{height:58px;font-size:20px}
 .tests{display:flex;gap:8px;flex:none}.tests .btn{flex:1;height:54px;font-size:18px}
 .tests .btn.ok{background:var(--ok);border-bottom-color:var(--okE)}
@@ -124,7 +126,7 @@ h1 small{font-size:clamp(17px,4.8vw,20px)}
   <div class="top"><button class="tg" id="qbk">‹ Salir</button><button class="tg hm" data-home>🏠 Inicio</button><span></span></div>
   <div id="qh"><span id="qn"></span><span id="qs"></span></div>
   <div id="qq"></div><div id="qp"></div><div id="qo"></div>
-  <div id="res"><h2 id="rh"></h2><p id="rp"></p><button class="btn" id="rn">Continuar</button><button class="btn white" id="rr">Otra vez</button></div>
+  <div id="res"><img id="parrot" alt="" src="parrot_like.png"><h2 id="rh"></h2><p id="rp"></p><button class="btn" id="rn">Continuar</button><button class="btn white" id="rr">Otra vez</button></div>
 </div>
 
 <script src="data.js"></script><script src="media.js"></script>
@@ -263,11 +265,12 @@ function nextQ(){
   });
 }
 function finish(){
-  const pass=Q.score>=Math.ceil(Q.ws.length*0.8);
+  const pass=Q.score>=Math.ceil(Q.ws.length*7/10);
   $('qq').style.display='none';$('qp').style.display='none';$('qo').style.display='none';
   $('res').classList.add('on');
   $('rh').textContent=pass?'¡Muy bien! 🎉':'¡Casi!';
-  $('rp').textContent=Q.score+' de '+Q.ws.length+(pass?' — test superado':' — necesitas al menos 8, inténtalo otra vez');
+  $('rp').textContent=Q.score+' de '+Q.ws.length+(pass?' — test superado':' — necesitas al menos 7, inténtalo otra vez');
+  $('parrot').src='parrot_'+(pass?'like':'serious')+'.png';
   if(pass)setBit(cur.t,cur.p,Q.ti);
   $('rn').textContent='A los tests';
   $('rr').style.display=pass?'none':'';
@@ -389,7 +392,7 @@ $('startBtn').onclick=()=>renderThemes();
 // обновление приложения: само, когда человек ничего не делает; иначе кнопка; во время теста — тишина
 (()=>{
 if(!('serviceWorker' in navigator)||!window.caches)return;
-const MY='996fe25d',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
+const MY='bc5487a5',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
 let next=null,fresh=Date.now()+8000;
 const scr=()=>document.querySelector('.scr.on').id;
 const open=id=>g(id)&&getComputedStyle(g(id)).display!=='none';
