@@ -161,7 +161,7 @@ function renderThemes(){
   THEMES.forEach(th=>{
     const b=document.createElement('button');b.className='tile';
     const d=themeDone(th),n=nPorts(th);
-    b.innerHTML='<img src="'+img(th.words[0].img)+'"><b>'+th.nr+'</b><small>'+d*PER+' / '+th.words.length+' слов</small><div class="bar"><i style="width:'+d/n*100+'%"></i></div>';
+    b.innerHTML='<img src="'+img(th.id==='food'?'food_070':th.words[0].img/*ТЕСТ-ОБЛОЖКА*/)+'"><b>'+th.nr+'</b><small>'+d*PER+' / '+th.words.length+' слов</small><div class="bar"><i style="width:'+d/n*100+'%"></i></div>';
     b.onclick=()=>{cur.t=th.id;renderPorts()};g.appendChild(b);
   });
   show('themes');
@@ -388,7 +388,7 @@ $('startBtn').onclick=()=>renderThemes();
 // обновление приложения: само, когда человек ничего не делает; иначе кнопка; во время теста — тишина
 (()=>{
 if(!('serviceWorker' in navigator)||!window.caches)return;
-const MY='0111a095',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
+const MY='6933227b',sw=navigator.serviceWorker,g=id=>document.getElementById(id);
 let next=null,fresh=Date.now()+8000;
 const scr=()=>document.querySelector('.scr.on').id;
 const open=id=>g(id)&&getComputedStyle(g(id)).display!=='none';
